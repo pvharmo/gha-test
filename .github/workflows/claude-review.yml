@@ -23,7 +23,7 @@ jobs:
       contents: read
       pull-requests: write
       issues: write
-      # id-token: write
+      id-token: write
     steps:
       - name: Get PR SHA
         id: pr-sha
