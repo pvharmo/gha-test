@@ -9,7 +9,6 @@ on:
     types: [created]
 
 env:
-  CLAUDE_OPUS_MODEL: claude-opus-4-7
   CLAUDE_SONNET_MODEL: claude-sonnet-4-6
 
 concurrency:
@@ -18,12 +17,6 @@ concurrency:
 
 jobs:
   code-review:
-    if: |
-      (
-        github.event_name == 'pull_request' &&
-        !github.event.pull_request.draft &&
-        github.event.pull_request.head.repo.full_name == github.repository
-      )
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
