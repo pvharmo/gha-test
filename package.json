@@ -1,0 +1,21 @@
+{
+  "name": "gha-test",
+  "version": "1.0.0",
+  "description": "GitHub Actions workflows testing repository",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pvharmo/gha-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pvharmo/gha-test/issues"
+  },
+  "homepage": "https://github.com/pvharmo/gha-test#readme"
+}
