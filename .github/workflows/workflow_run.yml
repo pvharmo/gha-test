@@ -1,9 +1,22 @@
 on:
   workflow_run:
     workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  actions: read
 
 jobs:
-  test:
+  read:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Running on workflow_run"
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: hello-world
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Echo file contents
+        run: echo "$(cat hello.txt)"
