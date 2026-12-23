@@ -1,10 +1,10 @@
+name: CI
+
 on:
-  push:
-    branches:
-      - main
+  pull_request:
 
 jobs:
   first:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Running from the push"
+      - run: echo "Running from the pull_request"
