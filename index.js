@@ -6,16 +6,23 @@ const WORLD_CITIES = [
   { city: "Sydney", timeZone: "Australia/Sydney" },
 ];
 
-function formatWorldClock(date = new Date()) {
-  return WORLD_CITIES.map(({ city, timeZone }) => {
-    const time = new Intl.DateTimeFormat("en-GB", {
+function getClockEntries(date = new Date()) {
+  return WORLD_CITIES.map(({ city, timeZone }) => ({
+    city,
+    timeZone,
+    time: new Intl.DateTimeFormat("en-GB", {
       dateStyle: "medium",
       timeStyle: "medium",
       timeZone,
       hour12: false,
-    }).format(date);
-    return `${city.padEnd(10)} ${time}`;
-  }).join("\n");
+    }).format(date),
+  }));
+}
+
+function formatWorldClock(date = new Date()) {
+  return getClockEntries(date)
+    .map(({ city, time }) => `${city.padEnd(10)} ${time}`)
+    .join("\n");
 }
 
 if (require.main === module) {
@@ -24,4 +31,4 @@ if (require.main === module) {
   console.log(formatWorldClock());
 }
 
-module.exports = { formatWorldClock };
+module.exports = { WORLD_CITIES, getClockEntries, formatWorldClock };
